@@ -64,3 +64,15 @@ python predict.py
 
 ***
 
+# Depedency management 
+* The dependencies are managed using `pipenv`
+
+
+***
+
+
+# Containerizing code
+* The code has been containerized using Docker
+
+# Deploying code to the cloud
+* The code can be deployed to the cloud with Heroku

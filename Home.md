@@ -1,1 +1,1 @@
-## [Midterm Project](https://github.com/ada-nai/ag-mlcamp/wiki/Midterm-Project:-Store-Sales-Prediction)
+## [Midterm Project](https://github.com/ada-nai/ag-mlcamp/wiki/Store-Sales-Prediction)

@@ -37,6 +37,8 @@ Data attributes:
 
 ***
 
+
+
 # Directory Structure
 
 The directory structure of the project should include below files useful for the project implementation:
@@ -62,6 +64,8 @@ The directory structure of the project should include below files useful for the
 
 ***
 
+
+
 # Exporting notebook to script
 *  The training of the model is converted to a script to train the model for further use
 *  Objects/utilities that are required further for inference are exported/output from this script. These include:
@@ -69,6 +73,7 @@ The directory structure of the project should include below files useful for the
 2. `dv.bin`: Includes the `DictVectorizer` object for OneHotEncoding categorical variables
 
 ***
+
 
 
 # Depedency management 
@@ -183,8 +188,46 @@ http://0.0.0.0:5501/predict
 
 # Containerizing code
 * The code has been containerized using Docker
-* The Dockerfile is provided in the project files with the help of which an image can be built for the implementation
-* The pre-requisite for building an image is to have [Docker](https://docs.docker.com/engine/install/) installed 
+* The `Dockerfile` is provided in the project files with the help of which an image can be built for the implementation
+* The pre-requisite for building an image is to have [Docker/Docker Desktop](https://docs.docker.com/engine/install/) installed 
+* Run the Docker daemon  
+
+**Note**: If image is to be deployed to localhost, add the bind parameter to the last line of the Dockerfile. Modify as mentioned below:  
+
+```
+ENTRYPOINT [ "gunicorn", "--bind=0.0.0.0:5501", "predict:app"]
+```
+* To build the image, enter the following command from root directory (where the Dockerfile is located)
+```
+docker build -t sales .
+```
+* Once the image is build, run a container of the image:  
+```
+docker run -it --rm -p 5501:5501 sales
+```
+* Once the container is running, use the [same process](https://github.com/ada-nai/ag-mlcamp/wiki/Midterm-Project%3A-Store-Sales-Prediction/_edit#testing-endpoint) as mentioned earlier for making predictions
 
 # Deploying code to the cloud
 * The code can be deployed to the cloud with [Heroku](https://www.heroku.com/)
+* Assuming Docker is already installed, `Heroku CLI` also needs to be installed on the machine
+* The process for deploying the existing docker image is based on the excellent, elaborative [article: `how-to-use-heroku`](https://github.com/nindate/ml-zoomcamp-exercises/blob/main/how-to-use-heroku.md) compiled by fellow course-mate @nindate. Thank you Ninad!
+* Finally, the [store-item-sales](c) app is deployed to Heroku
+* We can now make requests to obtain sales prediction on items. Only the `Request URL` needs to be updated when sending requests via Postman:  
+```
+https://store-item-sales.herokuapp.com/predict
+```  
+
+
+**NOTE**:
+* The Dockerfile `ENTRYPOINT` for gunicorn should not include the `--bind` parameter
+```
+# Below line to be included if deploying to Heroku
+ENTRYPOINT [ "gunicorn", "predict:app"]
+
+``` 
+* The name of the app used by me is `store-item-sales`
+* The link to the app would probably be broken, however you should still be able to make predictions
+* Due to technical/compatibility issues in my setup, I was forced to use a rather unconventional combination for the deployment process - [`WSL2` + `Docker Desktop` + `CMD`] (I know, right!)
+* I had to refer multiple issue threads to find 'fixes' for problems during deployment. Due to time constraints, I will be listing them later and addressing them accordingly
+* Besides a few alternatives, the steps to be followed for Heroku deployment are more or less the exact same as mentioned in the reference article above
+

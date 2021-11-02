@@ -1,1 +1,1 @@
-Welcome to the ag-mlcamp wiki!
+## [Midterm Project](https://github.com/ada-nai/ag-mlcamp/wiki/Midterm-Project:-Store-Sales-Prediction)

@@ -34,7 +34,7 @@ Data attributes:
 
 * Analysis of the data can be viewed in the notebook attached: [store_sales.ipynb](https://github.com/ada-nai/ag-mlcamp/blob/master/midterm-project/store_sales.ipynb)
 
-**Note**:
+## Viewing Notebook
 * The notebook can be run on a cloud platform
 1. Colab: [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ada-nai/ag-mlcamp/blob/master/midterm-project/store_sales.ipynb)
 2. Binder: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ada-nai/ag-mlcamp/HEAD?labpath=%2Fmidterm-project%2Fstore_sales.ipynb)

@@ -44,12 +44,43 @@ Data attributes:
 ***
 
 
+# Setting up locally
+* Ensure you have [git](https://git-scm.com/downloads) installed and configured
+* In your machine, create a directory:  
+```
+mkdir store-sales
+```
+```
+cd store-sales  
+```
 
-# Directory Structure
+* Clone the repository
+```
+git clone https://github.com/ada-nai/ag-mlcamp.git
+```
+
+## Directory Structure
 
 The directory structure of the project should include below files useful for the project implementation:
 
-> . sales   
+### File structure of repository:  
+
+store-sales  
+└── ag-mlcamp  
+    ├── chapter-3  
+    ├── chapter-4  
+    ├── chapter-5  
+    ├── chapter-5-hw  
+    ├── chapter-6    
+    └── **_midterm-project_**    
+
+* Navigate to `midterm_project`:  
+```
+cd ag-mlcamp/midterm-project/
+```
+
+### File structure of `midterm-project`:  
+> . midterm-project
 > ├── Dockerfile    
 > ├── Pipfile   
 > ├── Pipfile.lock   
@@ -63,9 +94,16 @@ The directory structure of the project should include below files useful for the
 
 **Note**: There could be other files too, they can be ignored
 
+
+***
+
+
 # Model Training
 * The data was pre-processed using different techniques 
 * Different models were used to train the data and evaluate performance 
+   * [Linear Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html?highlight=linear%20regression#sklearn.linear_model.LinearRegression)
+   * [Decision Tree](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html?highlight=decisiontreeregressor#sklearn.tree.DecisionTreeRegressor)
+   * [Random Forests](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html?highlight=randomforestregressor#sklearn.ensemble.RandomForestRegressor)
 * Hyperparameter tuning was also performed to yield better results, using [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html)
 
 ***

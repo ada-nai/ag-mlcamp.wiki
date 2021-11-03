@@ -105,6 +105,7 @@ cd ag-mlcamp/midterm-project/
    * [Decision Tree](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html?highlight=decisiontreeregressor#sklearn.tree.DecisionTreeRegressor)
    * [Random Forests](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html?highlight=randomforestregressor#sklearn.ensemble.RandomForestRegressor)
 * Hyperparameter tuning was also performed to yield better results, using [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html)
+* Kindly view the [notebook](https://github.com/ada-nai/ag-mlcamp/wiki/Store-Sales-Prediction#viewing-notebook) for more details
 
 ***
 

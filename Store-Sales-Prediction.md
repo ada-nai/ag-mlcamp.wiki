@@ -60,7 +60,7 @@ The directory structure of the project should include below files useful for the
 # Model Training
 * The data was pre-processed using different techniques 
 * Different models were used to train the data and evaluate performance 
-* Hyperparameter tuning was also performed to yield better results
+* Hyperparameter tuning was also performed to yield better results, using [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html)
 
 ***
 
@@ -71,6 +71,10 @@ The directory structure of the project should include below files useful for the
 *  Objects/utilities that are required further for inference are exported/output from this script. These include:
 1. `model.bin`: Includes the model object on which train data is fit
 2. `dv.bin`: Includes the `DictVectorizer` object for OneHotEncoding categorical variables
+* While the bin files are already present in the repository, you could export it yourself by running:  
+```
+python train.py
+```
 
 ***
 

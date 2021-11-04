@@ -67,12 +67,12 @@ The directory structure of the project should include below files useful for the
 
 store-sales  
 └── ag-mlcamp  
-    ├── chapter-3  
-    ├── chapter-4  
-    ├── chapter-5  
-    ├── chapter-5-hw  
-    ├── chapter-6    
-    └── **_midterm-project_**    
+&nbsp;&nbsp;&nbsp;&nbsp;           ├── chapter-3  
+&nbsp;&nbsp;&nbsp;&nbsp;           ├── chapter-4  
+&nbsp;&nbsp;&nbsp;&nbsp;           ├── chapter-5  
+&nbsp;&nbsp;&nbsp;&nbsp;           ├── chapter-5-hw  
+&nbsp;&nbsp;&nbsp;&nbsp;           ├── chapter-6    
+&nbsp;&nbsp;&nbsp;&nbsp;           └── **_midterm-project_**  </pre>  
 
 * Navigate to `midterm_project`:  
 ```
@@ -80,17 +80,17 @@ cd ag-mlcamp/midterm-project/
 ```
 
 ### File structure of `midterm-project`:  
-> . midterm-project
-> ├── Dockerfile    
-> ├── Pipfile   
-> ├── Pipfile.lock   
-> ├── store_sales.ipynb  
-> ├── dv.bin  
-> ├── model.bin      
-> ├── test_sample.json   
-> ├── train.csv  
-> ├── predict.py  
-> └── train.py     
+> . midterm-project  
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── Dockerfile    
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── Pipfile   
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── Pipfile.lock   
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── store_sales.ipynb  
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── dv.bin  
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── model.bin      
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── test_sample.json   
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── train.csv  
+> &nbsp;&nbsp;&nbsp;&nbsp; ├── predict.py  
+> &nbsp;&nbsp;&nbsp;&nbsp; └── train.py     
 
 **Note**: There could be other files too, they can be ignored
 

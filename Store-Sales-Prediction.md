@@ -32,7 +32,7 @@ Data attributes:
 
     Test: 37656 rows x 09 columns
 
-* Analysis of the data can be viewed in the notebook attached: [store_sales.ipynb](https://github.com/ada-nai/ag-mlcamp/blob/master/midterm-project/store_sales.ipynb)
+* Analysis of the data can be viewed in the notebook attached: [store_sales.ipynb](https://github.com/ada-nai/ag-mlcamp/blob/master/7-midterm-project/store_sales.ipynb)
 
 ## Viewing Notebook
 * The notebook can be run on a cloud platform

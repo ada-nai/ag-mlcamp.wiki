@@ -3,8 +3,9 @@ The sales in the mega marts are critical to make them sustainable. As a matter o
 
 The objective of the [problem](https://machinehack.com/hackathons/data_analytics_championship/overview) is to build an ML model and predict the sales of each product from each outlet. 
 
-The solution is devised in a manner that for a given item in a particular store, the sales for that item in the said store would be predicted; based on which inventories can be managed.
+The solution is devised in a manner that for a given item in a particular store, the sales for that item in the said store would be predicted; based on which inventories can be managed.  
 
+[Project repo](https://github.com/ada-nai/ag-mlcamp/tree/master/7-midterm-project) for reference
 
 ***
 

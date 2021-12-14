@@ -132,7 +132,7 @@ http://0.0.0.0:5502/predict
     
   ]
 ```
-![postman sample image](https://i.imgur.com/OkM2ek9.png)
+![postman sample image](https://github.com/ada-nai/loan-default/blob/master/snapshots/local_predict.png)
 
 5. Hit Send! If everything worked fine, you should get a response with `status:200`
 ```

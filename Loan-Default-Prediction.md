@@ -44,7 +44,8 @@ git clone https://github.com/ada-nai/loan-default.git
 
 
 # Model Training
-* The data was pre-processed using different techniques 
+* The data was pre-processed. I performed feature selection on numerical features using mutual info 
+* The training set was imbalanced, so I used an undersampling-oversampling technique to improve performance of the models
 * Different models were used to train the data and evaluate performance 
    * [Logistic Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegressionCV)
    * [Random Forests](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html?highlight=randomforestregressor#sklearn.ensemble.RandomForestRegressor)
@@ -53,7 +54,7 @@ git clone https://github.com/ada-nai/loan-default.git
 
 * Hyperparameter tuning was also performed to yield better results, using [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html)
 * Kindly view the [notebook](https://github.com/ada-nai/loan-default/blob/master/train.ipynb) for more details
-
+* The best performing model on the test set was XGBoost (log-loss: 0.59), which was then used for the deployment
 ***
 
 
@@ -77,7 +78,7 @@ python train.py
 * The required packages can be installed as follows:  
 1. Navigate to root project directory  
 ```
-cd sales
+cd loan-default
 ```
 2. Install `pipenv` if not done yet  
 ```
@@ -105,12 +106,6 @@ The required packages should be installed now. We can use these packages in the 
 ```
 python predict.py
 ```
-* To serve the application using `Flask` and `Gunicorn`:  
-```
-gunicorn --bind 0.0.0.0:5501 predict:app
-```
-**Note**: `5501` is the port number configured in `predict.py`. Ensure the port numbers in the `predict.py` file and gunicorn bind command are the same 
-
 
 ***
 
@@ -124,7 +119,7 @@ gunicorn --bind 0.0.0.0:5501 predict:app
 ```
 2. Request URL: 
 ```
-http://0.0.0.0:5501/predict
+http://0.0.0.0:5502/predict
 ```
 3. Body tab:    
 * Body: `raw`  
@@ -134,33 +129,7 @@ http://0.0.0.0:5501/predict
 * The below sample JSON object can also be used as body to make predictions
 ```
 [
-    {"item_id": "FDX31",
-  "item_w": 14.83449538,
-  "item_type": "Household",
-  "item_mrp": 157.9916094,
-  "outlet_id": "OUT018",
-  "outlet_year": 2009,
-  "outlet_size": "Medium",
-  "outlet_location_type": "Tier 3",
-  "sales": 880.525364},
-   {"item_id": "FDT07",
-    "item_w": 20.35357759,
-    "item_type": "Snack Foods",
-    "item_mrp": 188.2468412,
-    "outlet_id": "OUT049",
-    "outlet_year": 2009,
-    "outlet_size": "Medium",
-    "outlet_location_type": "Tier 3",
-    "sales": 3144.629668},
-    {"item_id": "FDL13",
-    "item_w": 20.68202943,
-    "item_type": "Canned",
-    "item_mrp": 207.5607063,
-    "outlet_id": "OUT046",
-    "outlet_year": 2004,
-    "outlet_size": "Small",
-    "outlet_location_type": "Tier 3",
-    "sales": 646.9358065}
+   [{"id":21977194,"loan_amount":5141,"funded_amount":15872,"funded_amount_investor":12134.38364,"term":58,"batch_enrolled":"BAT4136152","interest_rate":10.67042357,"grade":"C","sub_grade":"E1","property":"MORTGAGE","emp_duration":60785.23524,"verification_status":"Verified","payment_plan":"n","loan_title":"credit_card_refinancing","debt_to_income":26.5838177,"delinquency_-_two_years":0,"inquires_-_six_months":0,"open_account":13,"public_record":0,"revolving_balance":7703,"revolving_utilities":63.72540185,"total_accounts":6,"initial_list_status":"w","total_received_interest":3937.31433,"total_received_late_fee":0.031036998,"recoveries":0.502218393,"collection_recovery_fee":0.808378212,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":48,"accounts_delinquent":0,"total_collection_amount":1723,"total_current_balance":243063,"total_revolving_credit_limit":19600,"loan_status":1},{"id":32010352,"loan_amount":5014,"funded_amount":21616,"funded_amount_investor":17287.47078,"term":59,"batch_enrolled":"BAT5341619","interest_rate":16.97932638,"grade":"D","sub_grade":"D1","property":"MORTGAGE","emp_duration":33635.16693,"verification_status":"Source Verified","payment_plan":"n","loan_title":"refi","debt_to_income":30.75067785,"delinquency_-_two_years":1,"inquires_-_six_months":0,"open_account":10,"public_record":0,"revolving_balance":12290,"revolving_utilities":51.72013836,"total_accounts":16,"initial_list_status":"f","total_received_interest":1172.177678,"total_received_late_fee":0.001811348,"recoveries":1.179168664,"collection_recovery_fee":0.178835495,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":56,"accounts_delinquent":0,"total_collection_amount":22,"total_current_balance":262578,"total_revolving_credit_limit":15071,"loan_status":1},{"id":59836347,"loan_amount":6279,"funded_amount":4725,"funded_amount_investor":8119.157796,"term":59,"batch_enrolled":"BAT2136391","interest_rate":11.4832206,"grade":"C","sub_grade":"G3","property":"MORTGAGE","emp_duration":66411.51062,"verification_status":"Verified","payment_plan":"n","loan_title":"debt_consolidation","debt_to_income":13.23541128,"delinquency_-_two_years":1,"inquires_-_six_months":0,"open_account":13,"public_record":0,"revolving_balance":8311,"revolving_utilities":21.88670075,"total_accounts":7,"initial_list_status":"f","total_received_interest":27.20763378,"total_received_late_fee":0.116659881,"recoveries":4.569742149,"collection_recovery_fee":1.133278136,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":53,"accounts_delinquent":0,"total_collection_amount":10,"total_current_balance":212128,"total_revolving_credit_limit":7447,"loan_status":1},{"id":62500766,"loan_amount":4069,"funded_amount":11069,"funded_amount_investor":10527.20625,"term":59,"batch_enrolled":"BAT5714674","interest_rate":12.30154185,"grade":"E","sub_grade":"C4","property":"MORTGAGE","emp_duration":114105.0632,"verification_status":"Not Verified","payment_plan":"n","loan_title":"debt_consolidation","debt_to_income":19.69850277,"delinquency_-_two_years":0,"inquires_-_six_months":0,"open_account":8,"public_record":0,"revolving_balance":2697,"revolving_utilities":59.7747014,"total_accounts":19,"initial_list_status":"f","total_received_interest":284.0153702,"total_received_late_fee":0.004479979,"recoveries":1.768106071,"collection_recovery_fee":0.557807476,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":41,"accounts_delinquent":0,"total_collection_amount":20,"total_current_balance":143014,"total_revolving_credit_limit":7017,"loan_status":1},{"id":35650974,"loan_amount":5196,"funded_amount":34822,"funded_amount_investor":12825.05211,"term":58,"batch_enrolled":"BAT2558388","interest_rate":6.588706804,"grade":"C","sub_grade":"C3","property":"MORTGAGE","emp_duration":60870.9141,"verification_status":"Verified","payment_plan":"n","loan_title":"credit_card_refinancing","debt_to_income":24.1426007,"delinquency_-_two_years":0,"inquires_-_six_months":0,"open_account":17,"public_record":0,"revolving_balance":472,"revolving_utilities":56.87785167,"total_accounts":21,"initial_list_status":"w","total_received_interest":2065.765067,"total_received_late_fee":0.006839456,"recoveries":1.982656783,"collection_recovery_fee":1.400615422,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":110,"accounts_delinquent":0,"total_collection_amount":48,"total_current_balance":194409,"total_revolving_credit_limit":19918,"loan_status":1},{"id":4812352,"loan_amount":28885,"funded_amount":18354,"funded_amount_investor":10126.8262,"term":59,"batch_enrolled":"BAT1586599","interest_rate":8.482467693,"grade":"B","sub_grade":"F2","property":"MORTGAGE","emp_duration":90438.49815,"verification_status":"Source Verified","payment_plan":"n","loan_title":"credit_card_refinancing","debt_to_income":24.6041523,"delinquency_-_two_years":0,"inquires_-_six_months":0,"open_account":9,"public_record":0,"revolving_balance":6426,"revolving_utilities":46.82933367,"total_accounts":4,"initial_list_status":"w","total_received_interest":2855.220154,"total_received_late_fee":0.016127224,"recoveries":4.029230869,"collection_recovery_fee":1.069322579,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":55,"accounts_delinquent":0,"total_collection_amount":24,"total_current_balance":10252,"total_revolving_credit_limit":23361,"loan_status":1},{"id":2988889,"loan_amount":31280,"funded_amount":8433,"funded_amount_investor":10543.78017,"term":58,"batch_enrolled":"BAT2522922","interest_rate":11.78979936,"grade":"B","sub_grade":"B2","property":"RENT","emp_duration":99098.09496,"verification_status":"Source Verified","payment_plan":"n","loan_title":"debt_consolidation","debt_to_income":23.69445998,"delinquency_-_two_years":1,"inquires_-_six_months":0,"open_account":11,"public_record":0,"revolving_balance":2538,"revolving_utilities":81.5010471,"total_accounts":18,"initial_list_status":"f","total_received_interest":2941.091317,"total_received_late_fee":0.014412583,"recoveries":3.328272564,"collection_recovery_fee":0.319701443,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":76,"accounts_delinquent":0,"total_collection_amount":49,"total_current_balance":23159,"total_revolving_credit_limit":51506,"loan_status":1},{"id":6520170,"loan_amount":15182,"funded_amount":22229,"funded_amount_investor":11420.4993,"term":59,"batch_enrolled":"BAT2575549","interest_rate":15.15916532,"grade":"F","sub_grade":"B2","property":"OWN","emp_duration":100049.2869,"verification_status":"Source Verified","payment_plan":"n","loan_title":"credit_card_consolidation","debt_to_income":24.78270016,"delinquency_-_two_years":0,"inquires_-_six_months":1,"open_account":11,"public_record":0,"revolving_balance":3781,"revolving_utilities":84.99427322,"total_accounts":47,"initial_list_status":"w","total_received_interest":232.3765593,"total_received_late_fee":0.008883037,"recoveries":2.358333181,"collection_recovery_fee":0.969633296,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":150,"accounts_delinquent":0,"total_collection_amount":57,"total_current_balance":180824,"total_revolving_credit_limit":17254,"loan_status":1},{"id":5570198,"loan_amount":13219,"funded_amount":8421,"funded_amount_investor":11491.9273,"term":58,"batch_enrolled":"BAT2575549","interest_rate":13.70578554,"grade":"A","sub_grade":"A5","property":"MORTGAGE","emp_duration":59340.15632,"verification_status":"Source Verified","payment_plan":"n","loan_title":"debt_consolidation","debt_to_income":25.45371024,"delinquency_-_two_years":0,"inquires_-_six_months":0,"open_account":14,"public_record":0,"revolving_balance":424,"revolving_utilities":46.33362428,"total_accounts":34,"initial_list_status":"f","total_received_interest":886.6513075,"total_received_late_fee":0.012856746,"recoveries":7.251446327,"collection_recovery_fee":0.659579988,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":11,"accounts_delinquent":0,"total_collection_amount":32,"total_current_balance":93111,"total_revolving_credit_limit":15420,"loan_status":1},{"id":2418688,"loan_amount":9445,"funded_amount":10405,"funded_amount_investor":13680.94025,"term":59,"batch_enrolled":"BAT1104812","interest_rate":15.05986162,"grade":"B","sub_grade":"D5","property":"RENT","emp_duration":57120.30762,"verification_status":"Verified","payment_plan":"n","loan_title":"debt_consolidation","debt_to_income":23.28512795,"delinquency_-_two_years":0,"inquires_-_six_months":1,"open_account":20,"public_record":0,"revolving_balance":2313,"revolving_utilities":35.27762392,"total_accounts":18,"initial_list_status":"w","total_received_interest":8904.411534,"total_received_late_fee":0.059270779,"recoveries":6.87638678,"collection_recovery_fee":0.7256838,"collection_12_months_medical":0,"application_type":"INDIVIDUAL","last_week_pay":31,"accounts_delinquent":0,"total_collection_amount":295,"total_current_balance":148691,"total_revolving_credit_limit":6239,"loan_status":1}]
     
   ]
 ```
@@ -169,61 +138,74 @@ http://0.0.0.0:5501/predict
 5. Hit Send! If everything worked fine, you should get a response with `status:200`
 ```
 {
-    "sales": {
-        "FDL13": 2006.83,
-        "FDT07": 1904.66,
-        "FDX31": 1725.04
+    "prediction": {
+        "2418688": "Non-default:0.21638743579387665",
+        "2988889": "Non-default:0.19237367808818817",
+        "4812352": "Non-default:0.20028133690357208",
+        "5570198": "Non-default:0.22031459212303162",
+        "6520170": "Non-default:0.287741482257843",
+        "21977194": "Non-default:0.18510283529758453",
+        "32010352": "Non-default:0.238918274641037",
+        "35650974": "Default::0.5199999809265137",
+        "59836347": "Default::0.4399999976158142",
+        "62500766": "Non-default:0.19213347136974335"
     }
 }
 ```
-![postman response](https://i.imgur.com/fueaGjr.png)
+![postman response]()
 
 ***
 
 
 
 # Containerizing code
+* The objective is to perform serverless deployment of the script via [AWS Lambda](https://aws.amazon.com/lambda/)
 * The code has been containerized using Docker
 * The `Dockerfile` is provided in the project files with the help of which an image can be built for the implementation
 * The pre-requisite for building an image is to have [Docker/Docker Desktop](https://docs.docker.com/engine/install/) installed 
 * Run the Docker daemon  
 
-**Note**: If image is to be deployed to localhost, add the bind parameter to the last line of the Dockerfile. Modify as mentioned below:  
-
-```
-ENTRYPOINT [ "gunicorn", "--bind=0.0.0.0:5501", "predict:app"]
-```
 * To build the image, enter the following command from root directory (where the Dockerfile is located)
 ```
-docker build -t sales .
+docker build -t loan-default .
 ```
 * Once the image is build, run a container of the image:  
 ```
-docker run -it --rm -p 5501:5501 sales
+docker run -it --rm -p 8080:8080 loan-default
 ```
 * Once the container is running, use the [same process](https://github.com/ada-nai/ag-mlcamp/wiki/Midterm-Project%3A-Store-Sales-Prediction/_edit#testing-endpoint) as mentioned earlier for making predictions
 
 # Deploying code to the cloud
-* The code can be deployed to the cloud with [Heroku](https://www.heroku.com/)
-* Assuming Docker is already installed, `Heroku CLI` also needs to be installed on the machine
-* The process for deploying the existing docker image is based on the excellent, elaborative [article: `how-to-use-heroku`](https://github.com/nindate/ml-zoomcamp-exercises/blob/main/how-to-use-heroku.md) compiled by fellow course-mate @nindate. Thank you Ninad!
-* Finally, the [store-item-sales](c) app is deployed to Heroku
-* We can now make requests to obtain sales prediction on items. Only the `Request URL` needs to be updated when sending requests via Postman:  
-```
-https://store-item-sales.herokuapp.com/predict
-```  
+* The code was deployed to AWS Lambda and tested successfully. Below are the implementation snapshots
+1) Installing awscli  
+
+![awscli](https://github.com/ada-nai/loan-default/blob/master/snapshots/awscli_install.png)  
+
+2) Create a repository in AWS ECR  
 
 
-**NOTE**:
-* The Dockerfile `ENTRYPOINT` for gunicorn should not include the `--bind` parameter
-```
-# Below line to be included if deploying to Heroku
-ENTRYPOINT [ "gunicorn", "predict:app"]
+![ecr](https://github.com/ada-nai/loan-default/blob/master/snapshots/ecr-repo.png)  
 
-``` 
-* The name of the app used by me is `store-item-sales`
-* The link to the app would probably be broken, however you should still be able to make predictions
-* Due to technical/compatibility issues in my setup, I was forced to use a rather unconventional combination for the deployment process - [`WSL2` + `Docker Desktop` + `CMD`] (I know, right!)
-* I had to refer multiple issue threads to find 'fixes' for problems during deployment. Due to time constraints, I will be listing them later and addressing them accordingly
-* Besides a few alternatives, the steps to be followed for Heroku deployment are more or less the exact same as mentioned in the reference article above
+3) Create Lambda function 
 
+![lambda](https://github.com/ada-nai/loan-default/blob/master/snapshots/lambda.png)  
+
+4) Testing the Lambda function in console  
+
+![lambda1](https://github.com/ada-nai/loan-default/blob/master/snapshots/test1.png)  
+
+![lambda](https://github.com/ada-nai/loan-default/blob/master/snapshots/test2.png)  
+
+5) Creating an endpoint using AWS API Gateway
+
+![endpoint](https://github.com/ada-nai/loan-default/blob/master/snapshots/endpoint1.png)  
+
+6) Deploying and testing the endpoint from the console
+
+![console test](https://github.com/ada-nai/loan-default/blob/master/snapshots/endpoint_test.png)
+
+7) Making predictions externally
+
+![external api test](https://github.com/ada-nai/loan-default/blob/master/snapshots/postman-api.png)
+
+**NB**: Looking forward to hear your feedback on the project execution! I will be documenting the project in more   detail soon, and tag it here.

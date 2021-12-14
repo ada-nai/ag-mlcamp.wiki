@@ -1,6 +1,7 @@
 # Problem Description 
-Banks run into losses when a customer doesn't pay their loans on time. Because of this, every year, banks have losses in crores, and this also impacts the country's economic growth to a large extent.The objective of the problem is to predict if a person will be a loan defaulter or not, given various attributes such as funded amount, location, loan, balance, etc.
+Banks run into losses when a customer doesn't pay their loans on time. Because of this, every year, banks have losses in crores, and this also impacts the country's economic growth to a large extent.The objective of the problem is to predict if a person will be a loan defaulter or not, given various attributes such as funded amount, location, loan, balance, etc. 
 
+[Project repository](https://github.com/ada-nai/loan-default) for reference
 
 ***
 

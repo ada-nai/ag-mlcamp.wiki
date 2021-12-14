@@ -4,8 +4,50 @@ Banks run into losses when a customer doesn't pay their loans on time. Because o
 [Project repository](https://github.com/ada-nai/loan-default) for reference
 
 ***
+# Data Attributes  
+
+        Train.csv - 67463 rows x 35 columns (Includes target column as Loan Status)
+
+                ID: unique ID of representative
+                Loan Amount: loan amount applied
+                Funded Amount:loan amount funded
+                Funded Amount Investor: loan amount approved by the investors
+                Term: term of loan (in months)
+                Batch Enrolled: batch numbers to representatives
+                Interest Rate: interest rate (%) on loan
+                Grade: grade by the bank
+                Sub Grade: sub-grade by the bank
+                Employment Duration: duration
+                Home Ownership: Owner ship of home
+                Verification Status: Income verification by the bank
+                Payment Plan: if any payment plan has started against loan
+                Loan Title: loan title provided
+                Debit to Income: ratio of representative's total monthly debt repayment divided by self reported monthly income excluding mortgage
+                Delinquency - two years: number of 30+ days delinquency in past 2 years
+                Inquires - six months: total number of inquiries in last 6 months
+                Open Account: number of open credit line in representative's credit line
+                Public Record: number of derogatory public records
+                Revolving Balance: total credit revolving balance
+                Revolving Utilities: amount of credit a representative is using relative to revolving_balance
+                Total Accounts: total number of credit lines available in representatives credit line
+                Initial List Status: unique listing status of the loan - W(Waiting), F(Forwarded)
+                Total Received Interest: total interest received till date
+                Total Received Late Fee: total late fee received till date
+                Recoveries: post charge off gross recovery
+                Collection Recovery Fee: post charge off collection fee
+                Collection 12 months Medical: total collections in last 12 months excluding medical collections
+                Application Type: indicates when the representative is an individual or joint
+                Last week Pay: indicates how long (in weeks) a representative has paid EMI after batch enrolled
+                Accounts Delinquent: number of accounts on which the representative is delinquent
+                Total Collection Amount: total collection amount ever owed
+                Total Current Balance: total current balance from all accounts
+                Total Revolving Credit Limit: total revolving credit limit
+                Loan Status: 1 = Defaulter, 0 = Non Defaulters
+
+        Test.csv - 28913 rows x 34 columns(Includes target column as Loan Status)
 
 
+***
 
 # Data and Analysis
 
@@ -19,8 +61,10 @@ Banks run into losses when a customer doesn't pay their loans on time. Because o
 
 ## Viewing Notebook
 * The notebook can be run on the cloud:
-   * Binder: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org)
-   * Colab: [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com)
+   * EDA notebook: [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/ada-nai/loan-default/blob/master/eda_nb.ipynb)  
+
+   * Training notebook: [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/ada-nai/loan-default/blob/master/train.ipynb)  
+ 
 * To run the notebook on your local machine, you need to install [Jupyter](https://jupyter.org/install) in your environment. It can be installed using pipenv (see demonstration below)
 ***
 
@@ -44,7 +88,7 @@ git clone https://github.com/ada-nai/loan-default.git
 
 # Model Training
 * The data was pre-processed. I performed feature selection on numerical features using mutual info 
-* The training set was imbalanced, so I used an undersampling-oversampling technique to improve performance of the models
+* The training set was imbalanced, so I used an undersampling(RandomUnderSampling)-oversampling(SMOTE) technique to improve performance of the models
 * Different models were used to train the data and evaluate performance 
    * [Logistic Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegressionCV)
    * [Random Forests](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html?highlight=randomforestregressor#sklearn.ensemble.RandomForestRegressor)
@@ -52,7 +96,7 @@ git clone https://github.com/ada-nai/loan-default.git
    * [XGBoost](xgboost.readthedocs.io/)
 
 * Hyperparameter tuning was also performed to yield better results, using [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.RandomizedSearchCV.html)
-* Kindly view the [notebook](https://github.com/ada-nai/loan-default/blob/master/train.ipynb) for more details
+* Kindly view the [notebook](https://nbviewer.org/github/ada-nai/loan-default/blob/master/train.ipynb) for more details
 * The best performing model on the test set was XGBoost (log-loss: 0.59), which was then used for the deployment
 ***
 
@@ -172,7 +216,11 @@ docker build -t loan-default .
 ```
 docker run -it --rm -p 8080:8080 loan-default
 ```
-* Once the container is running, use the [same process](https://github.com/ada-nai/ag-mlcamp/wiki/Midterm-Project%3A-Store-Sales-Prediction/_edit#testing-endpoint) as mentioned earlier for making predictions
+* Once the container is running, use the [same process](https://github.com/ada-nai/ag-mlcamp/wiki/Loan-Default-Prediction/_edit#testing-endpoint)(well, almost) as mentioned earlier for making predictions
+
+![local_docker](https://github.com/ada-nai/loan-default/blob/master/snapshots/docker_local.png)  
+
+**NB**: Note the change in target endpoint; this is for the base image ([AWS Lambda Python](https://gallery.ecr.aws/lambda/python) from which we build our docker image
 
 # Deploying code to the cloud
 * The code was deployed to AWS Lambda and tested successfully. Below are the implementation snapshots
@@ -207,4 +255,4 @@ docker run -it --rm -p 8080:8080 loan-default
 
 ![external api test](https://github.com/ada-nai/loan-default/blob/master/snapshots/postman-api.png)
 
-**NB**: Looking forward to hear your feedback on the project execution! I will be documenting the project in more   detail soon, and tag it here.
+**NB**: Looking forward to hear your feedback on the project! I will try documenting the project in more detail soon, and tag it here.
